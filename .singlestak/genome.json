@@ -1,0 +1,196 @@
+{
+  "change_history": [
+    "initial: genome created from intent",
+    "r2-20261208T064449Z-2ce5ea20d599: L2 Usable Alpha: M-model, M-storage (JSON+XML), M-mastersys (read-only registry.json import), M-ui (offline-first board UI), 7/7 acceptance tests passing."
+  ],
+  "checkpoint": "r2-20261208T064449Z-2ce5ea20d599",
+  "decisions": [],
+  "dependencies": [],
+  "hashes": [
+    {
+      "path": "index.html",
+      "sha256": "0ce9484cda6a464fa6db2735fa8f52db0c329a65a73300de23356858fde625c5"
+    },
+    {
+      "path": "src/app.js",
+      "sha256": "eeb8ef0104e6541c14ba004dadd1dcc0036c024d2f36905fbcf4f12106911f3c"
+    },
+    {
+      "path": "src/mastersys.js",
+      "sha256": "04510f13643cc450b65d70362fbc270948c4bfa08edc88b77283a8e7de821973"
+    },
+    {
+      "path": "src/model.js",
+      "sha256": "2340d0b5df2c52c788609bed63cb8b2be9bc20997ea64711da62759f0c00882f"
+    },
+    {
+      "path": "src/storage.js",
+      "sha256": "9cce00a4d628503eab3d406f4fc076e041a7c5b9054195509f6b8290051bb838"
+    },
+    {
+      "path": "src/styles.css",
+      "sha256": "c7e81d427c22c28086d7834958c1c94066b60f9afe958e5224c681e92e5f6c48"
+    }
+  ],
+  "modules": [
+    {
+      "dependencies": [],
+      "id": "M-model",
+      "invariants": [
+        "Progress always clamped 0..100",
+        "Milestones restricted to L0..L3",
+        "Board and card IDs remain unique per state"
+      ],
+      "paths": [
+        "src/model.js"
+      ],
+      "requirements": [
+        "R1"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-model"
+      ],
+      "id": "M-storage",
+      "invariants": [
+        "Zero external XML or JSON parser dependencies",
+        "Invalid JSON or XML throws without corrupting saved state"
+      ],
+      "paths": [
+        "src/storage.js"
+      ],
+      "requirements": [
+        "R2"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-model"
+      ],
+      "id": "M-mastersys",
+      "invariants": [
+        "Read-only import; never mutates MasterSys files on disk",
+        "Merge mode preserves custom boards and existing local card progress/notes"
+      ],
+      "paths": [
+        "src/mastersys.js"
+      ],
+      "requirements": [
+        "R3"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-model",
+        "M-storage",
+        "M-mastersys"
+      ],
+      "id": "M-ui",
+      "invariants": [
+        "Zero external CDN script or stylesheet dependencies",
+        "Offline-first rendering with light/dark theme persistence"
+      ],
+      "paths": [
+        "index.html",
+        "src/styles.css",
+        "src/app.js"
+      ],
+      "requirements": [
+        "R4"
+      ]
+    }
+  ],
+  "parent_checkpoint": "initial",
+  "product_id": "pj-tkr",
+  "requirements": [
+    {
+      "description": "Board and card data model: create/rename boards, CRUD cards with priority (high/medium/low), progress (0-100), due date, venture, next step, and L0-L3 launch milestone; move cards across boards; filter/search and compute portfolio stats.",
+      "id": "R1",
+      "mandatory": true,
+      "tests": [
+        "T-R1-1",
+        "T-R1-2"
+      ]
+    },
+    {
+      "description": "Offline persistence and portability: auto-save/load via storage adapter, canonical JSON export/import round-trip with validation, and legacy 2024 XML import/export compatible with projects.xml.",
+      "id": "R2",
+      "mandatory": true,
+      "tests": [
+        "T-R2-1",
+        "T-R2-2"
+      ]
+    },
+    {
+      "description": "Read-only MasterSys registry.json import: parse MasterSys registry.json into boards by status/state (active, ready, paused, parked) preserving venture, priority, and summary without modifying source files, supporting merge and replace modes.",
+      "id": "R3",
+      "mandatory": true,
+      "tests": [
+        "T-R3-1"
+      ]
+    },
+    {
+      "description": "Zero-install offline-first browser UI: responsive multi-column dashboard with drag-and-drop, add/edit card modal, inline progress slider, filter bar, summary metrics, theme toggle, import/export controls, and zero external CDN dependencies.",
+      "id": "R4",
+      "mandatory": true,
+      "tests": [
+        "T-R4-1",
+        "T-R4-2"
+      ]
+    }
+  ],
+  "revision": 2,
+  "tests": [
+    {
+      "evidence": [
+        "node --test /home/thomas/dev/pj-tkr/tests/run_tests.mjs -> PASS T-R1-1: board and card CRUD, move, and L0-L3 milestone schema (1.89ms)"
+      ],
+      "id": "T-R1-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "node --test /home/thomas/dev/pj-tkr/tests/run_tests.mjs -> PASS T-R1-2: search, filters (priority, milestone, venture), and portfolio stats (8.06ms)"
+      ],
+      "id": "T-R1-2",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "node --test /home/thomas/dev/pj-tkr/tests/run_tests.mjs -> PASS T-R2-1: storage adapter persistence and canonical JSON export/import round-trip (1.80ms)"
+      ],
+      "id": "T-R2-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "node --test /home/thomas/dev/pj-tkr/tests/run_tests.mjs -> PASS T-R2-2: legacy 2024 projects.xml import and well-formed XML export round-trip (1.14ms)"
+      ],
+      "id": "T-R2-2",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "node --test /home/thomas/dev/pj-tkr/tests/run_tests.mjs -> PASS T-R3-1: MasterSys registry.json import in replace and merge modes (1.03ms); live smoke test imported 103 non-archived MasterSys containers (3 Active, 14 Ready, 86 Parked)"
+      ],
+      "id": "T-R3-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "node --test /home/thomas/dev/pj-tkr/tests/run_tests.mjs -> PASS T-R4-1: static assets serve cleanly over local HTTP with zero external CDNs and valid ES syntax (136.79ms)"
+      ],
+      "id": "T-R4-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "node --test /home/thomas/dev/pj-tkr/tests/run_tests.mjs -> PASS T-R4-2: UI controller renders boards, edits/moves cards, toggles theme, and handles XML/MasterSys imports (2.04ms)"
+      ],
+      "id": "T-R4-2",
+      "status": "passed"
+    }
+  ],
+  "version": "0.3"
+}

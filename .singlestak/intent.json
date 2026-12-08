@@ -1,0 +1,59 @@
+{
+  "authority_ref": "mastersys:PROJECTS/pj-tkr:D-004",
+  "product_id": "pj-tkr",
+  "requirements": [
+    {
+      "capabilities": [
+        "filesystem",
+        "node-test-runtime"
+      ],
+      "description": "Board and card data model: create/rename boards, CRUD cards with priority (high/medium/low), progress (0-100), due date, venture, next step, and L0-L3 launch milestone; move cards across boards; filter/search and compute portfolio stats.",
+      "id": "R1",
+      "tests": [
+        "creating, updating, moving, and deleting boards and cards maintains valid schema and L0-L3 milestones",
+        "search, filter (priority, milestone, venture), and portfolio stats return exact expected counts and average progress"
+      ]
+    },
+    {
+      "capabilities": [
+        "filesystem",
+        "node-test-runtime"
+      ],
+      "description": "Offline persistence and portability: auto-save/load via storage adapter, canonical JSON export/import round-trip with validation, and legacy 2024 XML import/export compatible with projects.xml.",
+      "id": "R2",
+      "tests": [
+        "storage adapter saves and reloads state cleanly and JSON export/import round-trips without data loss",
+        "legacy 2024 projects.xml fixture imports cleanly and XML export produces well-formed, re-importable XML"
+      ]
+    },
+    {
+      "capabilities": [
+        "filesystem",
+        "node-test-runtime"
+      ],
+      "description": "Read-only MasterSys registry.json import: parse MasterSys registry.json into boards by status/state (active, ready, paused, parked) preserving venture, priority, and summary without modifying source files, supporting merge and replace modes.",
+      "id": "R3",
+      "tests": [
+        "importing a MasterSys registry.json fixture maps active/ready/paused/parked containers accurately in both replace and merge modes"
+      ]
+    },
+    {
+      "capabilities": [
+        "filesystem",
+        "node-test-runtime",
+        "local-http-runtime"
+      ],
+      "description": "Zero-install offline-first browser UI: responsive multi-column dashboard with drag-and-drop, add/edit card modal, inline progress slider, filter bar, summary metrics, theme toggle, import/export controls, and zero external CDN dependencies.",
+      "id": "R4",
+      "tests": [
+        "index.html and static assets serve cleanly over local HTTP with zero external CDN script/style links and valid ES module syntax",
+        "UI application logic handles board rendering, card editing, progress updates, drag-and-drop move, theme toggle, and file import controls without runtime errors"
+      ]
+    }
+  ],
+  "verified_capabilities": [
+    "filesystem",
+    "node-test-runtime",
+    "local-http-runtime"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "change_history": [
+    "initial: genome created from intent"
+  ],
+  "checkpoint": "initial",
+  "decisions": [],
+  "dependencies": [],
+  "modules": [
+    {
+      "dependencies": [],
+      "id": "M-model",
+      "invariants": [
+        "Progress always clamped 0..100",
+        "Milestones restricted to L0..L3",
+        "Board and card IDs remain unique per state"
+      ],
+      "paths": [
+        "src/model.js"
+      ],
+      "requirements": [
+        "R1"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-model"
+      ],
+      "id": "M-storage",
+      "invariants": [
+        "Zero external XML or JSON parser dependencies",
+        "Invalid JSON or XML throws without corrupting saved state"
+      ],
+      "paths": [
+        "src/storage.js"
+      ],
+      "requirements": [
+        "R2"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-model"
+      ],
+      "id": "M-mastersys",
+      "invariants": [
+        "Read-only import; never mutates MasterSys files on disk",
+        "Merge mode preserves custom boards and existing local card progress/notes"
+      ],
+      "paths": [
+        "src/mastersys.js"
+      ],
+      "requirements": [
+        "R3"
+      ]
+    },
+    {
+      "dependencies": [
+        "M-model",
+        "M-storage",
+        "M-mastersys"
+      ],
+      "id": "M-ui",
+      "invariants": [
+        "Zero external CDN script or stylesheet dependencies",
+        "Offline-first rendering with light/dark theme persistence"
+      ],
+      "paths": [
+        "index.html",
+        "src/styles.css",
+        "src/app.js"
+      ],
+      "requirements": [
+        "R4"
+      ]
+    }
+  ],
+  "product_id": "pj-tkr",
+  "requirements": [
+    {
+      "description": "Board and card data model: create/rename boards, CRUD cards with priority (high/medium/low), progress (0-100), due date, venture, next step, and L0-L3 launch milestone; move cards across boards; filter/search and compute portfolio stats.",
+      "id": "R1",
+      "mandatory": true,
+      "tests": [
+        "T-R1-1",
+        "T-R1-2"
+      ]
+    },
+    {
+      "description": "Offline persistence and portability: auto-save/load via storage adapter, canonical JSON export/import round-trip with validation, and legacy 2024 XML import/export compatible with projects.xml.",
+      "id": "R2",
+      "mandatory": true,
+      "tests": [
+        "T-R2-1",
+        "T-R2-2"
+      ]
+    },
+    {
+      "description": "Read-only MasterSys registry.json import: parse MasterSys registry.json into boards by status/state (active, ready, paused, parked) preserving venture, priority, and summary without modifying source files, supporting merge and replace modes.",
+      "id": "R3",
+      "mandatory": true,
+      "tests": [
+        "T-R3-1"
+      ]
+    },
+    {
+      "description": "Zero-install offline-first browser UI: responsive multi-column dashboard with drag-and-drop, add/edit card modal, inline progress slider, filter bar, summary metrics, theme toggle, import/export controls, and zero external CDN dependencies.",
+      "id": "R4",
+      "mandatory": true,
+      "tests": [
+        "T-R4-1",
+        "T-R4-2"
+      ]
+    }
+  ],
+  "revision": 1,
+  "tests": [
+    {
+      "evidence": [
+        "node --test /home/thomas/dev/pj-tkr/tests/run_tests.mjs -> PASS T-R1-1: board and card CRUD, move, and L0-L3 milestone schema (1.89ms)"
+      ],
+      "id": "T-R1-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "node --test /home/thomas/dev/pj-tkr/tests/run_tests.mjs -> PASS T-R1-2: search, filters (priority, milestone, venture), and portfolio stats (8.06ms)"
+      ],
+      "id": "T-R1-2",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "node --test /home/thomas/dev/pj-tkr/tests/run_tests.mjs -> PASS T-R2-1: storage adapter persistence and canonical JSON export/import round-trip (1.80ms)"
+      ],
+      "id": "T-R2-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "node --test /home/thomas/dev/pj-tkr/tests/run_tests.mjs -> PASS T-R2-2: legacy 2024 projects.xml import and well-formed XML export round-trip (1.14ms)"
+      ],
+      "id": "T-R2-2",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "node --test /home/thomas/dev/pj-tkr/tests/run_tests.mjs -> PASS T-R3-1: MasterSys registry.json import in replace and merge modes (1.03ms); live smoke test imported 103 non-archived MasterSys containers (3 Active, 14 Ready, 86 Parked)"
+      ],
+      "id": "T-R3-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "node --test /home/thomas/dev/pj-tkr/tests/run_tests.mjs -> PASS T-R4-1: static assets serve cleanly over local HTTP with zero external CDNs and valid ES syntax (136.79ms)"
+      ],
+      "id": "T-R4-1",
+      "status": "passed"
+    },
+    {
+      "evidence": [],
+      "id": "T-R4-2",
+      "status": "not-run"
+    }
+  ],
+  "version": "0.2"
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projects>
+  <project id="novels" title="Novels/Books">
+    <task id="threshold" content="Threshold Saga" priority="high" progress="25" />
+    <task id="zariya" content="Zariya The Godfallen" priority="medium" progress="50" />
+    <task id="simple-things" content="Simple Things: Mind of a Poet" priority="low" progress="75" />
+  </project>
+  <project id="writing" title="WRITING">
+    <task id="noobee-ml" content="NOOBEE ML - Beginning in Data Science" priority="high" progress="30" />
+  </project>
+  <!-- Add other projects here -->
+</projects>

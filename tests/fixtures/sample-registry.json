@@ -1,0 +1,70 @@
+{
+  "generated": "2026-12-08T06:00:00.000Z",
+  "derived": true,
+  "containers": [
+    {
+      "id": "small-church-ministries",
+      "state": "projects",
+      "kind": "project",
+      "path": "PROJECTS/small-church-ministries",
+      "name": "Small Church Ministries",
+      "type": "ministry",
+      "status": "active",
+      "venture": "small-church-ministries",
+      "priority": 1,
+      "summary": "Home for Small Church Ministries."
+    },
+    {
+      "id": "pj-tkr",
+      "state": "projects",
+      "kind": "project",
+      "path": "PROJECTS/pj-tkr",
+      "name": "PJ-TKR — Project Tracker",
+      "type": "software",
+      "status": "active",
+      "venture": "half-gallon-tech",
+      "priority": 3,
+      "summary": "Offline-first visual project tracker."
+    },
+    {
+      "id": "underland",
+      "state": "projects",
+      "kind": "project",
+      "path": "PROJECTS/underland",
+      "name": "On the Glory of Underland",
+      "type": "novel",
+      "status": "ready",
+      "venture": "writing",
+      "summary": "Finish and publish book one."
+    },
+    {
+      "id": "paused-demo",
+      "state": "projects",
+      "kind": "project",
+      "path": "PROJECTS/paused-demo",
+      "name": "Paused Demo Project",
+      "type": "software",
+      "status": "paused",
+      "venture": "half-gallon-tech",
+      "summary": "Waiting on upstream release."
+    },
+    {
+      "id": "hellaprompter",
+      "state": "parked",
+      "kind": "seed",
+      "path": "PARKED/hellaprompter",
+      "name": "HellaPrompter — prompt guide",
+      "summary": "HellaPrompter — prompt guide",
+      "revisit_trigger": "When the idea is picked up"
+    },
+    {
+      "id": "foundry",
+      "state": "foundry",
+      "kind": "standard",
+      "path": "FOUNDRY",
+      "name": "FOUNDRY — FFBIS standard",
+      "type": "standard",
+      "summary": "FFBIS standard and scaffolding kit."
+    }
+  ]
+}

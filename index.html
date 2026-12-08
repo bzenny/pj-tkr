@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PJ-TKR — Project Tracker</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">PT</div>
+      <div>
+        <h1>PJ-TKR</h1>
+        <p class="subtitle">Offline-First Project Tracker · MasterSys Ready</p>
+      </div>
+    </div>
+    <div class="actions" role="toolbar" aria-label="Workspace actions">
+      <button id="btnNewCard" class="btn btn-primary" type="button">+ New Card</button>
+      <button id="btnNewBoard" class="btn" type="button">+ Board</button>
+      <button id="btnImportMasterSys" class="btn btn-accent" type="button">Import MasterSys</button>
+      <button id="btnImportFile" class="btn" type="button">Import JSON/XML</button>
+      <button id="btnExportJson" class="btn" type="button">Export JSON</button>
+      <button id="btnExportXml" class="btn" type="button">Export XML</button>
+      <button id="btnTheme" class="btn btn-icon" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">☀</button>
+    </div>
+    <input id="fileInputGeneric" type="file" accept=".json,.xml" hidden />
+    <input id="fileInputMasterSys" type="file" accept=".json" hidden />
+  </header>
+
+  <main class="shell">
+    <section class="stats-bar" id="statsBar" aria-label="Portfolio summary">
+      <div class="stat-card">
+        <span class="stat-label">Projects</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Avg Progress</span>
+        <strong class="stat-value" id="statAvg">0%</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">High Priority</span>
+        <strong class="stat-value" id="statHigh">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Launched (L3)</span>
+        <strong class="stat-value" id="statLaunched">0</strong>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="Filter projects">
+      <input id="filterSearch" class="input search" type="search" placeholder="Search title, venture, next step, or id…" aria-label="Search projects" />
+      <select id="filterPriority" class="input" aria-label="Filter by priority">
+        <option value="">All Priorities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <select id="filterMilestone" class="input" aria-label="Filter by launch milestone">
+        <option value="">All Milestones</option>
+        <option value="L0">L0 · Bootstrap</option>
+        <option value="L1">L1 · Core Slice</option>
+        <option value="L2">L2 · Alpha</option>
+        <option value="L3">L3 · Launched</option>
+      </select>
+      <select id="filterVenture" class="input" aria-label="Filter by venture">
+        <option value="">All Ventures</option>
+      </select>
+      <button id="btnClearFilters" class="btn btn-ghost" type="button">Reset</button>
+      <span id="statusToast" class="toast" role="status" aria-live="polite"></span>
+    </section>
+
+    <section id="boardContainer" class="boards" aria-label="Project boards"></section>
+  </main>
+
+  <!-- Add / Edit Card Modal -->
+  <dialog id="cardModal" class="modal" aria-labelledby="cardModalTitle">
+    <form id="cardForm" method="dialog" class="modal-body">
+      <div class="modal-head">
+        <h2 id="cardModalTitle">New Project Card</h2>
+        <button id="btnCloseCardModal" class="btn btn-icon" type="button" aria-label="Close">&times;</button>
+      </div>
+      <input type="hidden" id="cardId" />
+      <input type="hidden" id="cardOrigBoardId" />
+      <label class="field">
+        <span>Title *</span>
+        <input id="cardTitle" class="input" type="text" required maxlength="140" placeholder="e.g. PJ-TKR — Project Tracker" />
+      </label>
+      <div class="grid-2">
+        <label class="field">
+          <span>Board</span>
+          <select id="cardBoard" class="input" required></select>
+        </label>
+        <label class="field">
+          <span>Venture / Group</span>
+          <input id="cardVenture" class="input" type="text" placeholder="e.g. writing, stantri, half-gallon-tech" />
+        </label>
+      </div>
+      <div class="grid-3">
+        <label class="field">
+          <span>Priority</span>
+          <select id="cardPriority" class="input">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Milestone</span>
+          <select id="cardMilestone" class="input">
+            <option value="L0">L0 · Bootstrap</option>
+            <option value="L1">L1 · Core Slice</option>
+            <option value="L2">L2 · Alpha</option>
+            <option value="L3">L3 · Launched</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Target Date</span>
+          <input id="cardDueDate" class="input" type="date" />
+        </label>
+      </div>
+      <label class="field">
+        <span>Progress: <strong id="cardProgressOut">0%</strong></span>
+        <input id="cardProgress" type="range" min="0" max="100" value="0" />
+      </label>
+      <label class="field">
+        <span>Next Step / Notes</span>
+        <textarea id="cardNextStep" class="input" rows="3" placeholder="Concrete next action or revisit trigger…"></textarea>
+      </label>
+      <div class="modal-foot">
+        <button id="btnDeleteCard" class="btn btn-danger" type="button" hidden>Delete</button>
+        <div class="spacer"></div>
+        <button id="btnCancelCard" class="btn btn-ghost" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">Save Card</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MasterSys Registry Import Modal -->
+  <dialog id="msModal" class="modal" aria-labelledby="msModalTitle">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 id="msModalTitle">Import MasterSys registry.json (Read-Only)</h2>
+        <button id="btnCloseMsModal" class="btn btn-icon" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p class="muted">
+        Select your <code>_SYSTEM/registry.json</code> file. Nothing in MasterSys is modified — data stays local in your browser.
+      </p>
+      <label class="field">
+        <span>Import Mode</span>
+        <select id="msMode" class="input">
+          <option value="merge" selected>Merge (preserve custom boards &amp; local progress)</option>
+          <option value="replace">Replace all boards with MasterSys portfolio</option>
+        </select>
+      </label>
+      <label class="checkbox-row">
+        <input id="msIncludeParked" type="checkbox" checked />
+        <span>Include <code>PARKED/</code> seeds</span>
+      </label>
+      <div class="modal-foot">
+        <button id="btnCancelMs" class="btn btn-ghost" type="button">Cancel</button>
+        <button id="btnChooseMsFile" class="btn btn-accent" type="button">Choose registry.json…</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "T-R1-1": "creating, updating, moving, and deleting boards and cards maintains valid schema and L0-L3 milestones",
+  "T-R1-2": "search, filter (priority, milestone, venture), and portfolio stats return exact expected counts and average progress",
+  "T-R2-1": "storage adapter saves and reloads state cleanly and JSON export/import round-trips without data loss",
+  "T-R2-2": "legacy 2024 projects.xml fixture imports cleanly and XML export produces well-formed, re-importable XML",
+  "T-R3-1": "importing a MasterSys registry.json fixture maps active/ready/paused/parked containers accurately in both replace and merge modes",
+  "T-R4-1": "index.html and static assets serve cleanly over local HTTP with zero external CDN script/style links and valid ES module syntax",
+  "T-R4-2": "UI application logic handles board rendering, card editing, progress updates, drag-and-drop move, theme toggle, and file import controls without runtime errors"
+}
